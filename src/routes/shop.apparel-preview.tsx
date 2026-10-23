@@ -52,10 +52,12 @@ function ApparelPreview() {
 
       {/* Drop 1 */}
       <section id="drop" className="px-4 md:px-8 py-20 grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-5 relative">
-          <img src={rooftop} alt="Model in plain black cropped hoodie and leggings on a New York rooftop" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
-          <Concept />
-          <p className="absolute -top-4 -right-2 font-display uppercase bg-acid text-void px-3 py-1 rotate-3">Look 01</p>
+        <div className="lg:col-span-5">
+          <div className="relative">
+            <img src={rooftop} alt="Model in plain black cropped hoodie and leggings on a New York rooftop" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
+            <Concept />
+            <p className="absolute -top-4 -right-2 font-display uppercase bg-acid text-void px-3 py-1 rotate-3">Look 01</p>
+          </div>
           <ShopLook products={[getProduct("m-the-comic-unisex-hoodie"), getProduct("m-the-comic-yoga-leggings")]} />
         </div>
         <div className="lg:col-span-7 lg:pt-24">
@@ -84,9 +86,11 @@ function ApparelPreview() {
           </div>
         </div>
         <div className="lg:col-span-5 relative order-1 lg:order-2">
-          <img src={hallway} alt="Model in plain charcoal zip hoodie in an industrial hallway" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
-          <Concept />
-          <p className="absolute -top-4 -left-2 font-display uppercase bg-crimson text-void px-3 py-1 -rotate-3">Look 02</p>
+          <div className="relative">
+            <img src={hallway} alt="Model in plain charcoal zip hoodie in an industrial hallway" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
+            <Concept />
+            <p className="absolute -top-4 -left-2 font-display uppercase bg-crimson text-void px-3 py-1 -rotate-3">Look 02</p>
+          </div>
           <ShopLook products={[getProduct("unisex-zip-hoodie")]} />
         </div>
       </section>
