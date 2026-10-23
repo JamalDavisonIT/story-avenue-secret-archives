@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as UniversesIndexRouteImport } from './routes/universes.index'
+import { Route as UniversesMRouteImport } from './routes/universes.m'
+import { Route as UniversesMaraudersRouteImport } from './routes/universes.marauders'
+import { Route as UniversesSpitFighterRouteImport } from './routes/universes.spit-fighter'
+import { Route as UniversesStoryAvenueRouteImport } from './routes/universes.story-avenue'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopSlugRoute = ShopSlugRouteImport.update({
+  id: '/shop/$slug',
+  path: '/shop/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversesIndexRoute = UniversesIndexRouteImport.update({
+  id: '/universes/',
+  path: '/universes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversesMRoute = UniversesMRouteImport.update({
+  id: '/universes/m',
+  path: '/universes/m',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversesMaraudersRoute = UniversesMaraudersRouteImport.update({
+  id: '/universes/marauders',
+  path: '/universes/marauders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversesSpitFighterRoute = UniversesSpitFighterRouteImport.update({
+  id: '/universes/spit-fighter',
+  path: '/universes/spit-fighter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniversesStoryAvenueRoute = UniversesStoryAvenueRouteImport.update({
+  id: '/universes/story-avenue',
+  path: '/universes/story-avenue',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/universes/m': typeof UniversesMRoute
+  '/universes/marauders': typeof UniversesMaraudersRoute
+  '/universes/spit-fighter': typeof UniversesSpitFighterRoute
+  '/universes/story-avenue': typeof UniversesStoryAvenueRoute
+  '/shop/': typeof ShopIndexRoute
+  '/universes/': typeof UniversesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/universes/m': typeof UniversesMRoute
+  '/universes/marauders': typeof UniversesMaraudersRoute
+  '/universes/spit-fighter': typeof UniversesSpitFighterRoute
+  '/universes/story-avenue': typeof UniversesStoryAvenueRoute
+  '/shop': typeof ShopIndexRoute
+  '/universes': typeof UniversesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/universes/m': typeof UniversesMRoute
+  '/universes/marauders': typeof UniversesMaraudersRoute
+  '/universes/spit-fighter': typeof UniversesSpitFighterRoute
+  '/universes/story-avenue': typeof UniversesStoryAvenueRoute
+  '/shop/': typeof ShopIndexRoute
+  '/universes/': typeof UniversesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cart'
+    | '/shop/$slug'
+    | '/universes/m'
+    | '/universes/marauders'
+    | '/universes/spit-fighter'
+    | '/universes/story-avenue'
+    | '/shop/'
+    | '/universes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cart'
+    | '/shop/$slug'
+    | '/universes/m'
+    | '/universes/marauders'
+    | '/universes/spit-fighter'
+    | '/universes/story-avenue'
+    | '/shop'
+    | '/universes'
+  id:
+    | '__root__'
+    | '/'
+    | '/cart'
+    | '/shop/$slug'
+    | '/universes/m'
+    | '/universes/marauders'
+    | '/universes/spit-fighter'
+    | '/universes/story-avenue'
+    | '/shop/'
+    | '/universes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartRoute: typeof CartRoute
+  ShopSlugRoute: typeof ShopSlugRoute
+  UniversesMRoute: typeof UniversesMRoute
+  UniversesMaraudersRoute: typeof UniversesMaraudersRoute
+  UniversesSpitFighterRoute: typeof UniversesSpitFighterRoute
+  UniversesStoryAvenueRoute: typeof UniversesStoryAvenueRoute
+  ShopIndexRoute: typeof ShopIndexRoute
+  UniversesIndexRoute: typeof UniversesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/': {
+      id: '/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/$slug': {
+      id: '/shop/$slug'
+      path: '/shop/$slug'
+      fullPath: '/shop/$slug'
+      preLoaderRoute: typeof ShopSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universes/': {
+      id: '/universes/'
+      path: '/universes'
+      fullPath: '/universes/'
+      preLoaderRoute: typeof UniversesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universes/m': {
+      id: '/universes/m'
+      path: '/universes/m'
+      fullPath: '/universes/m'
+      preLoaderRoute: typeof UniversesMRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universes/marauders': {
+      id: '/universes/marauders'
+      path: '/universes/marauders'
+      fullPath: '/universes/marauders'
+      preLoaderRoute: typeof UniversesMaraudersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universes/spit-fighter': {
+      id: '/universes/spit-fighter'
+      path: '/universes/spit-fighter'
+      fullPath: '/universes/spit-fighter'
+      preLoaderRoute: typeof UniversesSpitFighterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universes/story-avenue': {
+      id: '/universes/story-avenue'
+      path: '/universes/story-avenue'
+      fullPath: '/universes/story-avenue'
+      preLoaderRoute: typeof UniversesStoryAvenueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartRoute: CartRoute,
+  ShopSlugRoute: ShopSlugRoute,
+  UniversesMRoute: UniversesMRoute,
+  UniversesMaraudersRoute: UniversesMaraudersRoute,
+  UniversesSpitFighterRoute: UniversesSpitFighterRoute,
+  UniversesStoryAvenueRoute: UniversesStoryAvenueRoute,
+  ShopIndexRoute: ShopIndexRoute,
+  UniversesIndexRoute: UniversesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 // All secrets reuse authorized, existing Story Avenue content only.
 const secrets = [
   { id: "quote", label: "Torn poster", reveal: "“We are each the writer of our own story. We only need to find the will to direct them accordingly.” — Karté K. Mays-Fowler" },
-  { id: "street", label: "Street sign", reveal: "Story Ave & Thieriot Ave — a real Bronx corner, and the name behind the company." },
-  { id: "train", label: "Subway token", reveal: "125th Street, the 6 train. Every ride home was another story being written." },
+  { id: "street", label: "Street sign", reveal: "Story Ave & Thieriot Ave — a real Bronx street corner." },
+  { id: "train", label: "Subway token", reveal: "125th Street. The 6 train. Stories start on the platform." },
   { id: "motto", label: "Graffiti tag", reveal: "WE LIVE OUT OUR DREAMS! — the Story Avenue motto since 2020." },
 ];
 const KEY = "sac-secrets";
