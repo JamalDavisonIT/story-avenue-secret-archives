@@ -250,3 +250,6 @@
   background: repeating-radial-gradient(circle, var(--void) 0 2px, oklch(0.2 0 0) 2px 4px);
   border-radius: 999px;
 }
+
+/* Prevent decorative oversize layers from causing sideways scroll on phones (clip keeps sticky working) */
+html, body { overflow-x: clip; }
