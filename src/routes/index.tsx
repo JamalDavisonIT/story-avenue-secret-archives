@@ -96,10 +96,10 @@ function Arrival() {
 }
 
 const destinations = [
-  { u: universes[0], sign: "Alley 01", cls: "md:col-span-5 md:row-span-2 panel-cut", tilt: "-rotate-1" },
-  { u: universes[1], sign: "Block Party", cls: "md:col-span-4 panel-cut-alt md:mt-24", tilt: "rotate-1" },
-  { u: universes[2], sign: "Rift Station", cls: "md:col-span-3 panel-cut md:-mt-6", tilt: "rotate-2" },
-  { u: universes[3], sign: "The Corner", cls: "md:col-span-7 panel-cut-alt", tilt: "-rotate-1" },
+  { u: universes[0]!, sign: "Alley 01", cls: "md:col-span-5 md:row-span-2 panel-cut", tilt: "-rotate-1" },
+  { u: universes[1]!, sign: "Block Party", cls: "md:col-span-4 panel-cut-alt md:mt-24", tilt: "rotate-1" },
+  { u: universes[2]!, sign: "Rift Station", cls: "md:col-span-3 panel-cut md:-mt-6", tilt: "rotate-2" },
+  { u: universes[3]!, sign: "The Corner", cls: "md:col-span-7 panel-cut-alt", tilt: "-rotate-1" },
 ];
 
 function LivingAvenue() {

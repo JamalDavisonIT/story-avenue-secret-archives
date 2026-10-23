@@ -6,7 +6,7 @@ const layout = ["md:col-span-7 md:row-span-2", "md:col-span-5", "md:col-span-5",
 
 export function UniverseSelector() {
   const [active, setActive] = useState(0);
-  const a = universes[active];
+  const a = universes[active]!;
   return (
     <div className={`${a.theme} relative`}>
       <div aria-hidden className="absolute -inset-6 bg-mood/10 blur-3xl transition-colors duration-700" />
