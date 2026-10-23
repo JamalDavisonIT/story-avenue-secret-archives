@@ -98,6 +98,36 @@ function ApparelPreview() {
   );
 }
 
+function ShopLook({ products: lookItems }: { products: (Product | undefined)[] }) {
+  const items = lookItems.filter((p): p is Product => Boolean(p));
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-5">
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-acid mb-2">Shop this look</p>
+      <div className="flex flex-col gap-2">
+        {items.map((p) => (
+          <Link
+            key={p.slug}
+            to="/shop/$slug"
+            params={{ slug: p.slug }}
+            className="group flex items-center gap-3 border-2 border-border bg-card p-2 hover:border-acid transition"
+            aria-label={`${p.name} — ${money(p.salePrice ?? p.price)} — open product page`}
+          >
+            <img src={p.image} alt={p.name} loading="lazy" className="h-14 w-14 object-cover shrink-0" />
+            <span className="flex-1 min-w-0">
+              <span className="block font-display uppercase text-sm leading-tight truncate group-hover:text-acid">{p.name}</span>
+              <span className="font-mono text-xs text-bone/80">
+                {p.salePrice ? <><s>{money(p.price)}</s> {money(p.salePrice)}</> : money(p.price)}
+              </span>
+            </span>
+            <span aria-hidden="true" className="font-display text-acid text-xl group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Card({ p }: { p: Product }) {
   return (
     <Link to="/shop/$slug" params={{ slug: p.slug }} className="group block">
