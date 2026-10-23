@@ -326,7 +326,7 @@ function Storyteller() {
           <h2 id="creator-h" className="font-display uppercase text-6xl md:text-9xl leading-[0.8] mt-2">Karté<br />Mays-Fowler</h2>
         </Reveal>
         {[["1998", "Begins writing professionally"], ["2020", "Founds Story Avenue Comics"], ["2024", "Marauders re-release"]].map(([y, t], i) => (
-          <Reveal key={y} delay={0.3 + i * 0.1} className={`md:col-span-${i === 2 ? 3 : 2} gutter bg-void p-5`}>
+          <Reveal key={y} delay={0.3 + i * 0.1} className={`${i === 2 ? "md:col-span-3" : "md:col-span-2"} gutter bg-void p-5`}>
             <p className="font-display text-5xl text-acid">{y}</p>
             <p className="text-sm text-muted-foreground mt-1">{t}</p>
           </Reveal>
