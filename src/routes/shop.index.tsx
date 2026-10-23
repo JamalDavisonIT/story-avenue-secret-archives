@@ -20,10 +20,21 @@ function Shop() {
         Comics first. Then the threads. Prices exclude sales tax.
       </PageHero>
       <section className="px-4 md:px-8 py-12">
-        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter by category">
-          {cats.map((c) => (
-            <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`font-display uppercase px-5 py-2 border-2 ${cat === c ? "bg-bone text-void border-bone" : "border-border hover:border-bone"}`}>{c}</button>
-          ))}
+        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Shop categories">
+          {cats.map((c) =>
+            c === "Apparel" ? (
+              <Link
+                key={c}
+                to="/shop/apparel-preview"
+                className="font-display uppercase px-5 py-2 border-2 border-border hover:border-bone inline-flex items-center gap-2"
+                aria-label="Apparel — open the campaign preview"
+              >
+                Apparel <span aria-hidden="true" className="text-acid">→</span>
+              </Link>
+            ) : (
+              <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`font-display uppercase px-5 py-2 border-2 ${cat === c ? "bg-bone text-void border-bone" : "border-border hover:border-bone"}`}>{c}</button>
+            ),
+          )}
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
           {list.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}
