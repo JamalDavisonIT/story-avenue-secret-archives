@@ -38,9 +38,9 @@ function Cart() {
                       <button onClick={() => remove(p.slug)} className="mt-1 text-xs underline text-muted-foreground hover:text-crimson">Remove</button>
                     </div>
                     <div className="flex border-2 border-bone">
-                      <button aria-label={`Decrease ${p.name}`} className="w-9 h-10" onClick={() => setQty(p.slug, l.qty - 1)}>−</button>
-                      <span className="w-10 grid place-items-center font-mono" aria-label="Quantity">{l.qty}</span>
-                      <button aria-label={`Increase ${p.name}`} className="w-9 h-10" onClick={() => setQty(p.slug, l.qty + 1)}>+</button>
+                      <button aria-label={`Decrease ${p.name}`} className="w-11 h-11 focus-visible:outline-2 focus-visible:outline-mood" onClick={() => setQty(p.slug, l.qty - 1)}>−</button>
+                      <span className="w-10 grid place-items-center font-mono" aria-live="polite" aria-label={`Quantity ${l.qty}`}>{l.qty}</span>
+                      <button aria-label={`Increase ${p.name}`} className="w-11 h-11 focus-visible:outline-2 focus-visible:outline-mood" onClick={() => setQty(p.slug, l.qty + 1)}>+</button>
                     </div>
                     <p className="w-20 text-right font-display text-xl">{money(effectivePrice(p) * l.qty)}</p>
                   </li>
@@ -53,9 +53,9 @@ function Cart() {
           <div className="flex justify-between font-mono text-sm"><span>Subtotal</span><span>{money(subtotal)}</span></div>
           <div className="flex justify-between font-mono text-sm text-muted-foreground"><span>Shipping</span><span>At checkout</span></div>
           <div className="flex justify-between font-mono text-sm text-muted-foreground"><span>Sales tax</span><span>At checkout</span></div>
-          <div className="flex justify-between font-display text-3xl border-t border-border pt-4"><span>Total</span><span>{money(subtotal)}+</span></div>
-          <Button variant="ink" size="lg" className="w-full" disabled>Checkout</Button>
-          <DemoNotice>Secure checkout isn't connected yet. No orders or payments are taken.</DemoNotice>
+          <div aria-live="polite" className="flex justify-between font-display text-3xl border-t border-border pt-4"><span>Total</span><span>{money(subtotal)}+</span></div>
+          <Button variant="ink" size="lg" className="w-full" disabled aria-describedby="checkout-note">Checkout — coming soon</Button>
+          <DemoNotice><span id="checkout-note">Secure checkout isn't connected yet. No orders or payments are taken.</span></DemoNotice>
         </aside>
       </section>
     </>
