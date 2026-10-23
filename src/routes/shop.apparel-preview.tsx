@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { products, money, type Product } from "@/lib/catalog";
+import { products, getProduct, money, type Product } from "@/lib/catalog";
 import { seo } from "@/lib/seo";
 import hero from "@/assets/apparel/hero.jpg";
 import rooftop from "@/assets/apparel/rooftop.jpg";
@@ -56,6 +56,7 @@ function ApparelPreview() {
           <img src={rooftop} alt="Model in plain black cropped hoodie and leggings on a New York rooftop" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
           <Concept />
           <p className="absolute -top-4 -right-2 font-display uppercase bg-acid text-void px-3 py-1 rotate-3">Look 01</p>
+          <ShopLook products={[getProduct("m-the-comic-unisex-hoodie"), getProduct("m-the-comic-yoga-leggings")]} />
         </div>
         <div className="lg:col-span-7 lg:pt-24">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-crimson">Drop 01 · M The Comic</p>
@@ -86,6 +87,7 @@ function ApparelPreview() {
           <img src={hallway} alt="Model in plain charcoal zip hoodie in an industrial hallway" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
           <Concept />
           <p className="absolute -top-4 -left-2 font-display uppercase bg-crimson text-void px-3 py-1 -rotate-3">Look 02</p>
+          <ShopLook products={[getProduct("unisex-zip-hoodie")]} />
         </div>
       </section>
 
