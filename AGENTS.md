@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All comic/product content lives in `src/lib/catalog.ts`, sourced from the live storyavenuecomics.com; never invent lore, prices or reviews — use labeled placeholders.
+- Cart is client-only (localStorage via `src/lib/cart.tsx`) until a payment provider is connected; checkout stays disabled and labeled demo, never simulated.
+- Each universe page is a thin route rendering the shared `UniversePage`; per-universe accent comes from `.theme-*` classes setting `--mood`.
