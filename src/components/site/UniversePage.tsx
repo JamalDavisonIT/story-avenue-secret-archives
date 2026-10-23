@@ -42,7 +42,7 @@ function Meta({ u }: { u: Universe }) {
   return (
     <div className="flex flex-wrap items-center gap-3 mt-8">
       <span className="bg-mood text-void font-mono text-xs uppercase tracking-widest px-2 py-1">{u.status}</span>
-      {u.release && <span className="font-mono text-xs uppercase tracking-widest border border-border px-2 py-1">{u.release}</span>}
+      {u.release && u.release.toUpperCase() !== u.status && <span className="font-mono text-xs uppercase tracking-widest border border-border px-2 py-1">{u.release}</span>}
       <span className="font-mono text-xs uppercase tracking-[0.3em] text-mood">{u.kicker}</span>
     </div>
   );
@@ -108,7 +108,7 @@ function SpitEntrance({ u }: { u: Universe }) {
         <div className="md:col-span-7">
           <Back />
           <Meta u={u} />
-          <h1 className="font-display uppercase text-[17vw] md:text-[9.5rem] leading-[0.85] mt-4" aria-label="Spit-Fighter">
+          <h1 className="font-display uppercase text-[13vw] md:text-[7.5rem] lg:text-[8.5rem] whitespace-nowrap leading-[0.85] mt-4" aria-label="Spit-Fighter">
             {letters.map((l, i) => (
               <span key={i} aria-hidden className={`inline-block animate-beat ${i % 3 === 0 ? "text-acid" : ""}`} style={{ animationDelay: `${0.2 + i * 0.07}s` }}>{l}</span>
             ))}
@@ -346,7 +346,7 @@ function Cta({ u }: { u: Universe }) {
             ))}
           </div>
           {added && <Link to="/cart" className="mt-6 inline-block font-display uppercase underline underline-offset-4">View cart →</Link>}
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest">Prices exclude sales tax · digital edition coming to the new store</p>
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest">Prices exclude sales tax · Digital editions coming soon to this store</p>
         </>
       ) : (
         <>
