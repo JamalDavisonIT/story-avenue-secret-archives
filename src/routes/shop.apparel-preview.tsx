@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { products, money, type Product } from "@/lib/catalog";
+import { products, getProduct, money, type Product } from "@/lib/catalog";
 import { seo } from "@/lib/seo";
 import hero from "@/assets/apparel/hero.jpg";
 import rooftop from "@/assets/apparel/rooftop.jpg";
@@ -52,10 +52,13 @@ function ApparelPreview() {
 
       {/* Drop 1 */}
       <section id="drop" className="px-4 md:px-8 py-20 grid lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-5 relative">
-          <img src={rooftop} alt="Model in plain black cropped hoodie and leggings on a New York rooftop" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
-          <Concept />
-          <p className="absolute -top-4 -right-2 font-display uppercase bg-acid text-void px-3 py-1 rotate-3">Look 01</p>
+        <div className="lg:col-span-5">
+          <div className="relative">
+            <img src={rooftop} alt="Model in plain black cropped hoodie and leggings on a New York rooftop" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
+            <Concept />
+            <p className="absolute -top-4 -right-2 font-display uppercase bg-acid text-void px-3 py-1 rotate-3">Look 01</p>
+          </div>
+          <ShopLook products={[getProduct("m-the-comic-unisex-hoodie"), getProduct("m-the-comic-yoga-leggings")]} />
         </div>
         <div className="lg:col-span-7 lg:pt-24">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-crimson">Drop 01 · M The Comic</p>
@@ -83,15 +86,48 @@ function ApparelPreview() {
           </div>
         </div>
         <div className="lg:col-span-5 relative order-1 lg:order-2">
-          <img src={hallway} alt="Model in plain charcoal zip hoodie in an industrial hallway" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
-          <Concept />
-          <p className="absolute -top-4 -left-2 font-display uppercase bg-crimson text-void px-3 py-1 -rotate-3">Look 02</p>
+          <div className="relative">
+            <img src={hallway} alt="Model in plain charcoal zip hoodie in an industrial hallway" width={1024} height={1536} loading="lazy" className="w-full aspect-[2/3] object-cover border-2 border-bone" />
+            <Concept />
+            <p className="absolute -top-4 -left-2 font-display uppercase bg-crimson text-void px-3 py-1 -rotate-3">Look 02</p>
+          </div>
+          <ShopLook products={[getProduct("unisex-zip-hoodie")]} />
         </div>
       </section>
 
       <section className="px-4 md:px-8 pb-20">
         <p className="text-sm text-muted-foreground max-w-xl">Campaign photos are concept images with plain clothing, shown for mood only. Each item's real photo appears on its card and product page. Prices exclude sales tax.</p>
       </section>
+    </div>
+  );
+}
+
+function ShopLook({ products: lookItems }: { products: (Product | undefined)[] }) {
+  const items = lookItems.filter((p): p is Product => Boolean(p));
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-5">
+      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-acid mb-2">Shop this look</p>
+      <div className="flex flex-col gap-2">
+        {items.map((p) => (
+          <Link
+            key={p.slug}
+            to="/shop/$slug"
+            params={{ slug: p.slug }}
+            className="group flex items-center gap-3 border-2 border-border bg-card p-2 hover:border-acid transition"
+            aria-label={`${p.name} — ${money(p.salePrice ?? p.price)} — open product page`}
+          >
+            <img src={p.image} alt={p.name} loading="lazy" className="h-14 w-14 object-cover shrink-0" />
+            <span className="flex-1 min-w-0">
+              <span className="block font-display uppercase text-sm leading-tight truncate group-hover:text-acid">{p.name}</span>
+              <span className="font-mono text-xs text-bone/80">
+                {p.salePrice ? <><s>{money(p.price)}</s> {money(p.salePrice)}</> : money(p.price)}
+              </span>
+            </span>
+            <span aria-hidden="true" className="font-display text-acid text-xl group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
