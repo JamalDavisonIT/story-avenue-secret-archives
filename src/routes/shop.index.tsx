@@ -20,22 +20,27 @@ function Shop() {
         Comics first. Then the threads. Prices exclude sales tax.
       </PageHero>
       <section className="px-4 md:px-8 py-12">
-        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="Shop categories">
-          {cats.map((c) =>
-            c === "Apparel" ? (
-              <Link
-                key={c}
-                to="/shop/apparel-preview"
-                className="font-display uppercase px-5 py-2 border-2 border-border hover:border-bone inline-flex items-center gap-2"
-                aria-label="Apparel — open the campaign preview"
-              >
-                Apparel <span aria-hidden="true" className="text-acid">→</span>
-              </Link>
-            ) : (
-              <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`font-display uppercase px-5 py-2 border-2 ${cat === c ? "bg-bone text-void border-bone" : "border-border hover:border-bone"}`}>{c}</button>
-            ),
-          )}
+        <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Shop categories">
+            {cats
+              .filter((c) => c !== "Apparel")
+              .map((c) => (
+                <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={`font-display uppercase px-5 py-2 border-2 ${cat === c ? "bg-bone text-void border-bone" : "border-border hover:border-bone"}`}>{c}</button>
+              ))}
+          </div>
+          <Link
+            to="/shop/apparel-preview"
+            aria-label="Apparel — open the campaign preview"
+            className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-2 border-border bg-card px-4 py-3 hover:border-acid sm:inline-flex sm:w-auto sm:items-center sm:gap-2 sm:bg-transparent sm:px-5 sm:py-2 sm:hover:border-bone"
+          >
+            <span className="min-w-0">
+              <span className="block font-mono text-[10px] uppercase text-acid sm:hidden">Campaign preview</span>
+              <span className="block font-display uppercase text-lg sm:text-base">Apparel</span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 text-acid">→</span>
+          </Link>
         </div>
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
           {list.map((p, i) => <ProductCard key={p.slug} p={p} i={i} />)}
         </div>
