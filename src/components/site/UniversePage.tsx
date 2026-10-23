@@ -25,7 +25,7 @@ export function UniversePage({ slug }: { slug: UniverseSlug }) {
           </div>
         )}
         <div className="relative md:col-span-7">
-          <Link to="/universes" className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-acid">← All universes</Link>
+          <Link to="/universes" className="block w-fit font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-acid">← All universes</Link>
           <p className="mt-8 inline-block bg-mood text-void font-mono text-xs uppercase tracking-widest px-2 py-1">{u.status}</p>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-mood">{u.kicker}</p>
           <h1
