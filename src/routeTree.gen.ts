@@ -18,6 +18,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as ShopApparelPreviewRouteImport } from './routes/shop.apparel-preview'
 import { Route as UniversesIndexRouteImport } from './routes/universes.index'
 import { Route as UniversesMRouteImport } from './routes/universes.m'
 import { Route as UniversesMaraudersRouteImport } from './routes/universes.marauders'
@@ -69,6 +70,11 @@ const ShopSlugRoute = ShopSlugRouteImport.update({
   path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopApparelPreviewRoute = ShopApparelPreviewRouteImport.update({
+  id: '/shop/apparel-preview',
+  path: '/shop/apparel-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UniversesIndexRoute = UniversesIndexRouteImport.update({
   id: '/universes/',
   path: '/universes/',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/shop/apparel-preview': typeof ShopApparelPreviewRoute
   '/universes/m': typeof UniversesMRoute
   '/universes/marauders': typeof UniversesMaraudersRoute
   '/universes/spit-fighter': typeof UniversesSpitFighterRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/shop/apparel-preview': typeof ShopApparelPreviewRoute
   '/universes/m': typeof UniversesMRoute
   '/universes/marauders': typeof UniversesMaraudersRoute
   '/universes/spit-fighter': typeof UniversesSpitFighterRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/shop/apparel-preview': typeof ShopApparelPreviewRoute
   '/universes/m': typeof UniversesMRoute
   '/universes/marauders': typeof UniversesMaraudersRoute
   '/universes/spit-fighter': typeof UniversesSpitFighterRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/shop/$slug'
+    | '/shop/apparel-preview'
     | '/universes/m'
     | '/universes/marauders'
     | '/universes/spit-fighter'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/shop/$slug'
+    | '/shop/apparel-preview'
     | '/universes/m'
     | '/universes/marauders'
     | '/universes/spit-fighter'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/shop/$slug'
+    | '/shop/apparel-preview'
     | '/universes/m'
     | '/universes/marauders'
     | '/universes/spit-fighter'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ShopSlugRoute: typeof ShopSlugRoute
+  ShopApparelPreviewRoute: typeof ShopApparelPreviewRoute
   UniversesMRoute: typeof UniversesMRoute
   UniversesMaraudersRoute: typeof UniversesMaraudersRoute
   UniversesSpitFighterRoute: typeof UniversesSpitFighterRoute
@@ -277,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/apparel-preview': {
+      id: '/shop/apparel-preview'
+      path: '/shop/apparel-preview'
+      fullPath: '/shop/apparel-preview'
+      preLoaderRoute: typeof ShopApparelPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/universes/': {
       id: '/universes/'
       path: '/universes'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ShopSlugRoute: ShopSlugRoute,
+  ShopApparelPreviewRoute: ShopApparelPreviewRoute,
   UniversesMRoute: UniversesMRoute,
   UniversesMaraudersRoute: UniversesMaraudersRoute,
   UniversesSpitFighterRoute: UniversesSpitFighterRoute,
