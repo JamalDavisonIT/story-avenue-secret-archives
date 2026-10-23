@@ -77,7 +77,7 @@ function Arrival() {
       </div>
       {/* Layer 1: the other world, revealed by the pointer */}
       <div aria-hidden className="absolute -inset-8 spotlight hidden md:block scanline" style={depth(-24)}>
-        <img src={heroImg} alt="" className="h-full w-full object-cover hue-rotate-[220deg] saturate-200 contrast-125 invert-[0.08]" />
+        <img decoding="async" src={heroImg} alt="" className="h-full w-full object-cover hue-rotate-[220deg] saturate-200 contrast-125 invert-[0.08]" />
         <div className="absolute inset-0 halftone" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-void via-void/70 to-transparent" />
@@ -91,7 +91,7 @@ function Arrival() {
             className="absolute transition-transform duration-500 ease-out"
             style={{ ...depth(30 + i * 30), left: `${[48, 6, 34][i]}%`, top: `${[0, 18, 46][i]}%`, width: `${[46, 40, 42][i]}%` }}
           >
-            <img src={u.image} alt="" className={`gutter w-full shadow-[14px_14px_0_0_var(--void)] ${["rotate-6", "-rotate-6", "rotate-2"][i]}`} />
+            <img loading="lazy" decoding="async" src={u.image} alt="" className={`gutter w-full shadow-[14px_14px_0_0_var(--void)] ${["rotate-6", "-rotate-6", "rotate-2"][i]}`} />
           </div>
         ))}
       </div>

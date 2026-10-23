@@ -31,7 +31,7 @@ function Cart() {
                 if (!p) return null;
                 return (
                   <li key={l.slug} className="py-5 flex gap-4 items-center">
-                    <img src={p.image} alt="" className="w-20 h-24 object-cover border border-border" />
+                    <img loading="lazy" decoding="async" src={p.image} alt="" className="w-20 h-24 object-cover border border-border" />
                     <div className="flex-1 min-w-0">
                       <Link to="/shop/$slug" params={{ slug: p.slug }} className="font-display uppercase text-lg hover:text-acid">{p.name}</Link>
                       <p className="font-mono text-sm text-muted-foreground">{money(effectivePrice(p))} each</p>
