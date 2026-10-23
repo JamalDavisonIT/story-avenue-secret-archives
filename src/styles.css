@@ -228,3 +228,25 @@
 }
 
 @utility gutter { border: 4px solid var(--void); outline: 2px solid var(--bone); }
+
+/* ---------- Universe entrances ---------- */
+@keyframes slash-open { 0% { clip-path: polygon(0 48%, 100% 52%, 100% 52%, 0 48%); } 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes slash-line { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes beat { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slice-l { from { transform: translateX(-12%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slice-r { from { transform: translateX(12%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes deal { from { opacity: 0; transform: translateY(80px) rotate(var(--r, 0deg)) scale(0.9); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+
+@utility animate-slash-open { animation: slash-open 1.2s var(--ease-snap) 0.5s both; }
+@utility animate-slash-line { animation: slash-line 0.9s var(--ease-snap) both; transform-origin: left; }
+@utility animate-beat { animation: beat 0.6s ease-in-out both; }
+@utility animate-spin-slow { animation: spin 14s linear infinite; }
+@utility animate-slice-l { animation: slice-l 1s var(--ease-snap) both; }
+@utility animate-slice-r { animation: slice-r 1s var(--ease-snap) both; }
+@utility animate-deal { animation: deal 0.8s var(--ease-snap) both; }
+
+@utility vinyl {
+  background: repeating-radial-gradient(circle, var(--void) 0 2px, oklch(0.2 0 0) 2px 4px);
+  border-radius: 999px;
+}
