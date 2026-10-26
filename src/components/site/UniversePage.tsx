@@ -69,10 +69,10 @@ function MEntrance({ u, accepted, onAccept }: { u: Universe; accepted: boolean; 
         <div className="md:col-span-7">
           <Back />
           <Meta u={u} />
-          <h1 className="font-display uppercase text-[42vw] md:text-[22rem] leading-[0.75] mt-4 text-bone animate-rise" style={{ animationDelay: "1s" }}>
+          <h1 className="font-display uppercase text-[42vw] md:text-[22rem] leading-none mt-6 text-bone animate-rise" style={{ animationDelay: "1s" }}>
             M<span className="text-crimson">.</span>
           </h1>
-          <p className="font-hand text-2xl text-crimson -rotate-2 mt-2">Resurrected. Fearless. Relentless.</p>
+          <p className="w-fit font-hand text-2xl text-crimson -rotate-2 mt-6">Resurrected. Fearless. Relentless.</p>
         </div>
         <div className="md:col-span-5">
           {accepted ? (
