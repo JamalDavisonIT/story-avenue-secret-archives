@@ -31,13 +31,13 @@ export function Reveal({
 }
 
 /** Full-bleed cinematic title card between scenes. */
-export function SceneCut({ n, title, tone = "bone" }: { n: string; title: string; tone?: "bone" | "crimson" | "portal" | "acid" }) {
+export function SceneCut({ n, title, tone = "bone", compact = false }: { n: string; title: string; tone?: "bone" | "crimson" | "portal" | "acid"; compact?: boolean }) {
   const bg = { bone: "bg-bone text-void", crimson: "bg-crimson text-void", portal: "bg-portal text-void", acid: "bg-acid text-void" }[tone];
   return (
     <div className={`${bg} relative overflow-hidden py-6 md:py-10 -skew-y-2 my-[-1px]`} aria-hidden>
       <div className="skew-y-2 flex items-center gap-6 px-4 md:px-8 whitespace-nowrap">
-        <span className="font-mono text-xs uppercase tracking-[0.4em]">Cut to —</span>
-        <Reveal as="span" className="font-display uppercase text-5xl md:text-8xl leading-none">Scene {n}: {title}</Reveal>
+        <span className={`font-mono uppercase tracking-[0.4em] ${compact ? "text-sm" : "text-xs"}`}>Cut to —</span>
+        <Reveal as="span" className={`font-display uppercase leading-none ${compact ? "text-4xl md:text-7xl" : "text-5xl md:text-8xl"}`}>Scene {n}: {title}</Reveal>
       </div>
     </div>
   );
