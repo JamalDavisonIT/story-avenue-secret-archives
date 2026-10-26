@@ -106,7 +106,7 @@ function Arrival() {
           <span className="block w-fit ml-[6vw] bg-crimson text-void px-4 pt-3 pb-1 text-[15vw] md:text-[8.5rem] panel-cut-alt animate-rise" style={{ animationDelay: "0.3s" }}>has a story.</span>
         </h1>
         <p
-          className="glitch mt-4 ml-[2vw] font-display uppercase text-5xl md:text-8xl text-portal animate-rise"
+          className="glitch mt-4 ml-[2vw] font-display uppercase text-4xl md:text-7xl text-portal animate-rise"
           data-text="This one has universes."
           style={{ animationDelay: "0.6s" }}
         >

@@ -13,3 +13,4 @@
 - All comic/product content lives in `src/lib/catalog.ts`, sourced from the live storyavenuecomics.com; never invent lore, prices or reviews — use labeled placeholders.
 - Cart is client-only (localStorage via `src/lib/cart.tsx`) until a payment provider is connected; checkout stays disabled and labeled demo, never simulated.
 - Each universe page is a thin route rendering the shared `UniversePage`; per-universe accent comes from `.theme-*` classes setting `--mood`.
+- Scope scene-divider typography overrides through an opt-in `SceneCut` prop so requested homepage adjustments do not alter other approved dividers.

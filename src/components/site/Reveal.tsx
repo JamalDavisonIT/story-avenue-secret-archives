@@ -35,9 +35,9 @@ export function SceneCut({ n, title, tone = "bone", compact = false }: { n: stri
   const bg = { bone: "bg-bone text-void", crimson: "bg-crimson text-void", portal: "bg-portal text-void", acid: "bg-acid text-void" }[tone];
   return (
     <div className={`${bg} relative overflow-hidden py-6 md:py-10 -skew-y-2 my-[-1px]`} aria-hidden>
-      <div className="skew-y-2 flex items-center gap-6 px-4 md:px-8 whitespace-nowrap">
+      <div className={`skew-y-2 flex items-center gap-6 px-4 md:px-8 ${compact ? "flex-wrap md:flex-nowrap" : "whitespace-nowrap"}`}>
         <span className={`font-mono uppercase tracking-[0.4em] ${compact ? "text-sm" : "text-xs"}`}>Cut to —</span>
-        <Reveal as="span" className={`font-display uppercase leading-none ${compact ? "text-4xl md:text-7xl" : "text-5xl md:text-8xl"}`}>Scene {n}: {title}</Reveal>
+        <Reveal as="span" className={`font-display uppercase leading-none ${compact ? "min-w-0 text-4xl md:text-7xl" : "text-5xl md:text-8xl"}`}>Scene {n}: {title}</Reveal>
       </div>
     </div>
   );
